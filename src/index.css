@@ -25,7 +25,10 @@
   --input: rgb(23 23 23 / 0.14);
   --ring: #15803d;
   --text-secondary: #525252;
-  --sidebar: #f4f4f5;
+  --sidebar: #141916;
+  --sidebar-foreground: #edf0ee;
+  --sidebar-muted: #9ba49e;
+  --sidebar-accent: #5ccf8b;
   --positive: #16a34a;
   --warning: #b45309;
   --negative: #dc2626;
@@ -59,7 +62,10 @@
   --input: rgb(237 237 237 / 0.12);
   --ring: #22a355;
   --text-secondary: #a1a1a6;
-  --sidebar: #0f0f10;
+  --sidebar: #0d0f0e;
+  --sidebar-foreground: #ededed;
+  --sidebar-muted: #8e958f;
+  --sidebar-accent: #4cc38a;
   --positive: #4cc38a;
   --warning: #f0a44b;
   --negative: #e5484d;
@@ -100,6 +106,9 @@
   --color-ring: var(--ring);
   --color-text-secondary: var(--text-secondary);
   --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-accent: var(--sidebar-accent);
   --color-positive: var(--positive);
   --color-warning: var(--warning);
   --color-negative: var(--negative);

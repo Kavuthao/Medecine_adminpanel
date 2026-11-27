@@ -9,7 +9,7 @@ const DOT: Record<LotStatus, string> = {
   expired: 'bg-negative',
 }
 
-/** Signature detail: lot number + expiry in mono, with an expiry status dot. */
+/** Signature detail: a lot stamp — lot number + expiry in mono inside a dashed stamp edge, with an expiry status dot. */
 export function LotChip({
   lotNo,
   expiry,
@@ -27,7 +27,7 @@ export function LotChip({
   return (
     <span
       className={cn(
-        'inline-flex h-6 items-center gap-1.5 rounded-md bg-secondary px-2 font-mono text-xs whitespace-nowrap text-text-secondary ring-1 ring-border ring-inset',
+        'inline-flex h-6 items-center gap-1.5 rounded-[5px] border border-dashed border-foreground/25 bg-card px-2 font-mono text-xs whitespace-nowrap text-text-secondary',
         className,
       )}
       title={`${t('stock.lotNo')} ${lotNo} · ${t('stock.expiry')} ${formatDate(expiry)} · ${t(`stock.lotStatus.${status}`)}`}
