@@ -2,10 +2,10 @@ import { screen, within } from '@testing-library/react'
 import { renderApp } from '@/test/render'
 
 describe('route guards', () => {
-  it('sends unauthenticated users to login', async () => {
+  it('opens the app as Admin without a login page', async () => {
     const { router } = await renderApp('/')
-    expect(await screen.findByRole('heading', { name: 'Log in' })).toBeInTheDocument()
-    expect(router.state.location.pathname).toBe('/login')
+    expect(await screen.findByText('Waiting to dispense')).toBeInTheDocument()
+    expect(router.state.location.pathname).toBe('/')
   })
 
   it('shows a forbidden page for doctors on stock receive', async () => {

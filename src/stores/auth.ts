@@ -1,7 +1,6 @@
 import { create } from 'zustand'
-import { createJSONStorage, persist } from 'zustand/middleware'
 import type { AuthResponse } from '@/api/types'
-import type { Permission, PublicUser } from '@/schemas'
+import { PERMISSIONS, type Permission, type PublicUser } from '@/schemas'
 
 type AuthState = {
   token: string | null
@@ -13,33 +12,31 @@ type AuthState = {
   can: (p: Permission | Permission[]) => boolean
 }
 
-const safeStorage = createJSONStorage(() => {
-  try {
-    return localStorage
-  } catch {
-    const mem = new Map<string, string>()
-    return {
-      getItem: (k: string) => mem.get(k) ?? null,
-      setItem: (k: string, v: string) => void mem.set(k, v),
-      removeItem: (k: string) => void mem.delete(k),
-    }
-  }
-})
+/**
+ * No login screen: the app always runs as the seeded Admin (user id 1).
+ * Profile and permissions are refreshed from `/auth/me` in AppLayout.
+ */
+const ADMIN_SESSION = {
+  token: 'mock.1',
+  user: {
+    id: 1,
+    role_id: 1,
+    username: 'admin',
+    full_name: 'Admin',
+    phone: '',
+    is_active: true,
+    created_at: '2026-01-01T00:00:00',
+  } satisfies PublicUser,
+  role_name: 'Admin',
+  permissions: [...PERMISSIONS],
+}
 
-export const useAuth = create<AuthState>()(
-  persist(
-    (set, get) => ({
-      token: null,
-      user: null,
-      role_name: '',
-      permissions: [],
-      login: (r) => set({ token: r.token, user: r.user, permissions: r.permissions, role_name: r.role_name }),
-      logout: () => set({ token: null, user: null, permissions: [], role_name: '' }),
-      can: (p) => {
-        const list = Array.isArray(p) ? p : [p]
-        return list.some((x) => get().permissions.includes(x))
-      },
-    }),
-    { name: 'clinic-auth', storage: safeStorage },
-  ),
-)
+export const useAuth = create<AuthState>()((set, get) => ({
+  ...ADMIN_SESSION,
+  login: (r) => set({ token: r.token, user: r.user, permissions: r.permissions, role_name: r.role_name }),
+  logout: () => set(ADMIN_SESSION),
+  can: (p) => {
+    const list = Array.isArray(p) ? p : [p]
+    return list.some((x) => get().permissions.includes(x))
+  },
+}))

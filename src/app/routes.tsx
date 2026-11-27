@@ -1,8 +1,7 @@
 import type { RouteObject } from 'react-router'
 import type { Permission } from '@/schemas'
 import { AppLayout } from './AppLayout'
-import { HomeGate, RequireAuth, RequirePermission } from './guards'
-import LoginPage from '@/features/auth/LoginPage'
+import { HomeGate, RequirePermission } from './guards'
 import NotFound from './NotFound'
 
 type Page = { path: string; perm: Permission | Permission[] | null; load: () => Promise<{ default: React.ComponentType }> }
@@ -43,14 +42,9 @@ const guarded = (perm: Page['perm'], Component: React.ComponentType) =>
   )
 
 export const routes: RouteObject[] = [
-  { path: '/login', element: <LoginPage /> },
   {
     path: '/',
-    element: (
-      <RequireAuth>
-        <AppLayout />
-      </RequireAuth>
-    ),
+    element: <AppLayout />,
     children: [
       {
         index: true,

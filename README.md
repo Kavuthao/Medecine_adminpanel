@@ -13,9 +13,13 @@ pnpm test         # Vitest + Testing Library + MSW
 pnpm lint && pnpm typecheck && pnpm build
 ```
 
-There is no backend yet. **MSW** (`src/mocks/`) runs a stateful fake API in the browser.
+There is no backend yet. The MSW handlers in `src/mocks/` run a stateful fake API inside the app
+itself (an axios adapter in `src/mocks/inProcess.ts`, no service worker), so it works on any static host.
+There is no login page: the app always opens as the seeded **Admin** user.
 Data is stored in `localStorage` (`clinic-db-v1`) and seeded with ~4 months of demo history.
 You can reset it from *ສຳຮອງຂໍ້ມູນ → ລ້າງເປັນຂໍ້ມູນທົດລອງ*.
+
+Demo accounts (still used by the tests and by the Users page):
 
 | Role | Username / password |
 |------|---------------------|
@@ -32,7 +36,8 @@ You can reset it from *ສຳຮອງຂໍ້ມູນ → ລ້າງເປ�
    VITE_USE_MOCK=false
    VITE_API_URL=https://your-api.example.com/api
    ```
-3. Auth is a Bearer token returned by `POST /auth/login`; a 401 logs the user out.
+3. The app has no login page and sends `Bearer mock.1` (Admin). For a real API, add a login
+   screen back and store the token from `POST /auth/login` in `src/stores/auth.ts`.
 
 Domain rules the backend must keep (see `src/domain/` and `src/mocks/services.ts`):
 - `total_qty = ceil(dose_qty × times_per_day × days)`

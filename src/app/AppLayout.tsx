@@ -1,10 +1,7 @@
-import { useQueryClient } from '@tanstack/react-query'
-import { Bell, KeyRound, LogOut, Menu, Moon, Sun, UserRound } from 'lucide-react'
-import { useCallback, useEffect } from 'react'
+import { Bell, KeyRound, Menu, Moon, Sun, UserRound } from 'lucide-react'
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, Outlet, useLocation, useNavigate } from 'react-router'
-import { toast } from 'sonner'
-import { post } from '@/api/client'
+import { Link, Outlet, useLocation } from 'react-router'
 import { useAlerts, useMe, usePrescriptions, useSettings } from '@/api/hooks'
 import { Button } from '@/components/ui/button'
 import {
@@ -16,7 +13,6 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
-import { useIdleLogout } from '@/hooks/useIdleLogout'
 import { cn } from '@/lib/utils'
 import { useAuth } from '@/stores/auth'
 import { useUi } from '@/stores/ui'
@@ -206,10 +202,8 @@ function LangSwitch() {
 
 export function AppLayout() {
   const { t } = useTranslation()
-  const navigate = useNavigate()
   const location = useLocation()
-  const qc = useQueryClient()
-  const { user, role_name, logout, login } = useAuth()
+  const { user, role_name, login } = useAuth()
   // keep permissions/profile fresh (e.g. after an admin edits a role)
   const { data: me } = useMe(true)
   useEffect(() => {
@@ -222,24 +216,6 @@ export function AppLayout() {
     if (!same) login({ ...me, token: cur.token ?? me.token })
   }, [me, login])
   const { theme, setTheme, sidebarOpen, setSidebarOpen } = useUi()
-
-  const doLogout = useCallback(
-    async (reason?: string) => {
-      try {
-        await post('/auth/logout')
-      } catch {
-        // token may already be invalid
-      }
-      logout()
-      qc.clear()
-      navigate('/login', { replace: true })
-      if (reason) toast.info(reason)
-    },
-    [logout, navigate, qc],
-  )
-
-  const onIdle = useCallback(() => doLogout(t('auth.idleLogout')), [doLogout, t])
-  useIdleLogout(onIdle)
 
   useEffect(() => setSidebarOpen(false), [location.pathname, setSidebarOpen])
 
@@ -312,10 +288,6 @@ export function AppLayout() {
                 <Link to="/change-password">
                   <KeyRound strokeWidth={1.5} /> {t('nav.changePassword')}
                 </Link>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => doLogout()}>
-                <LogOut strokeWidth={1.5} /> {t('nav.logout')}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

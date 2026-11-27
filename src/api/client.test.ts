@@ -11,11 +11,11 @@ describe('api client & auth store', () => {
     expect(useAuth.getState().can(['stock.receive', 'drugs.read'])).toBe(true)
   })
 
-  it('attaches the token and logs out on 401', async () => {
+  it('attaches the token and falls back to the Admin session on 401', async () => {
     useAuth.getState().login(await loginRequestForTest('pharma'))
     await expect(get('/drugs')).resolves.toBeInstanceOf(Array)
     useAuth.setState({ token: 'mock.999' })
     await expect(get('/drugs')).rejects.toThrow()
-    expect(useAuth.getState().token).toBeNull()
+    expect(useAuth.getState().token).toBe('mock.1')
   })
 })

@@ -1,18 +1,11 @@
 import { ShieldX } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, Navigate, useLocation } from 'react-router'
+import { Link, Navigate } from 'react-router'
 import { Button } from '@/components/ui/button'
 import type { Permission } from '@/schemas'
 import { useAuth } from '@/stores/auth'
 import { homeFor } from './nav'
-
-export function RequireAuth({ children }: { children: ReactNode }) {
-  const token = useAuth((s) => s.token)
-  const location = useLocation()
-  if (!token) return <Navigate to="/login" replace state={{ from: location.pathname }} />
-  return children
-}
 
 export function RequirePermission({
   permission,
